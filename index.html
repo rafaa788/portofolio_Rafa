@@ -271,6 +271,138 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;padding
 }
 @media (hover:none),(max-width:900px){.peek{position:static;width:100%;opacity:1;transform:none!important;margin:0 0 30px;pointer-events:auto}.peek .phone{margin:0 auto}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
+
+/* ===== MOBILE POLISH: Android & small screens ===== */
+@media (max-width: 600px) {
+  html { scroll-padding-top: 76px; }
+  body { font-size: 15px; }
+  .wrap {
+    padding-left: max(18px, env(safe-area-inset-left, 0px));
+    padding-right: max(18px, env(safe-area-inset-right, 0px));
+  }
+
+  /* Navigasi bisa digeser, semua menu tetap tersedia */
+  nav.top { padding: 8px 10px; }
+  .pill {
+    justify-content: flex-start;
+    gap: 3px;
+    padding: 5px;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    -webkit-overflow-scrolling: touch;
+  }
+  .pill a {
+    flex: 0 0 auto;
+    padding: 9px 12px;
+    font-size: 12px;
+  }
+  .pill a[href="#home"] { display: inline-flex; }
+
+  /* Hero lebih ringkas dan tidak terasa terlalu tinggi */
+  .hero {
+    gap: 4px;
+    padding: 26px 0 12px;
+  }
+  .hero h1 { font-size: clamp(39px, 11vw, 58px); }
+  .role { font-size: 14px; margin-top: 14px; }
+  .lead { font-size: 14px; line-height: 1.75; margin: 14px 0 22px; }
+  .btns { gap: 9px; }
+  .btns .btn {
+    flex: 1 1 145px;
+    min-height: 46px;
+    padding: 11px 12px;
+    font-size: 13px;
+  }
+  .findme { gap: 9px; margin-top: 22px; flex-wrap: wrap; }
+  .findme .eyebrow { font-size: 10px; }
+
+  /* Kartu ID tetap bisa ditarik, area panggung lebih pendek */
+  .stage { height: 430px; margin: 0 0 10px; }
+  #rope { top: -25px; height: 650px; }
+  .hint { display: none; }
+
+  /* Bagian profil */
+  .ident { padding-top: 76px; }
+  .ident .giant { top: 28px; font-size: clamp(84px, 22vw, 130px); }
+  .ident-grid { gap: 22px; }
+  .portrait { width: min(270px, 82vw); }
+  .hello { padding: 0 4px; }
+  .hello .script { font-size: 22px; }
+  .hello .name { font-size: clamp(48px, 13vw, 68px); }
+  .hello p { font-size: 14px; }
+  .stats { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; width: 100%; }
+  .stat b { font-size: 36px; }
+  .stat span { font-size: 9px; letter-spacing: .06em; }
+
+  /* Jarak antarbagian dan judul */
+  section.blk { padding-top: 82px; }
+  .shead { align-items: flex-start; gap: 12px; margin-bottom: 26px; }
+  .shead h2 { font-size: clamp(48px, 13vw, 72px); line-height: .9; }
+  .shead h2 sup { font-size: 10px; top: 4px; margin-left: 5px; }
+  .shead p { font-size: 13px; max-width: 100%; }
+
+  /* Skill chips: area tidak terlalu panjang */
+  .statement { font-size: 21px; }
+  .zerog { height: 390px; }
+  .chip { font-size: 11px; padding: 7px 10px; }
+
+  /* Daftar proyek lebih mudah dibaca */
+  .prow > a { padding: 25px 0 22px; gap: 12px; }
+  .prow .ttl { font-size: clamp(39px, 10.5vw, 58px); line-height: .95; overflow-wrap: anywhere; }
+  .prow .ttl small { font-size: 10px; top: 4px; margin-left: 5px; }
+  .prow .desc { font-size: 13px; line-height: 1.7; margin-top: 10px; }
+  .prow .side { font-size: 10px; line-height: 1.7; }
+  .prow .side b { font-size: 13px; margin-bottom: 2px; }
+  /* Preview hover tidak dibutuhkan pada layar sentuh */
+  .peek { display: none !important; }
+
+  /* Galeri Foodora tetap horizontal dengan ukuran pas */
+  .fstrip { padding-top: 46px; }
+  .fhead { align-items: flex-end; gap: 14px; }
+  .fhead h3 { font-size: clamp(40px, 11vw, 58px); }
+  .fhead p { font-size: 13px; line-height: 1.65; }
+  .arrows { flex: 0 0 auto; }
+  .arrows button { width: 40px; height: 40px; }
+  .phones { gap: 13px; padding: 8px 2px 16px; }
+  .phones figure { flex-basis: 150px; }
+  .phones img { width: 150px; max-width: 100%; }
+
+  /* Sertifikat tidak terpotong dan tidak terlalu miring */
+  .certs { gap: 36px; padding: 8px 3px 20px; }
+  .cert, .cert:nth-child(1), .cert:nth-child(2) { transform: none; }
+  .cert .print { padding: 7px; }
+  .cert .cap { gap: 5px; margin-top: 13px; }
+  .cert h3 { font-size: 14px; }
+  .cert .org { font-size: 12px; }
+  .cert .dt { font-size: 10px; }
+
+  /* Kontak dan footer */
+  .cta-big { font-size: clamp(62px, 17vw, 100px); }
+  .cta-sub { margin: 18px 0 30px; }
+  .cta-sub p { font-size: 13px; line-height: 1.7; }
+  .cta-sub .btn { min-height: 46px; }
+  .clist { max-width: 100%; }
+  .citem {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 5px 10px;
+    padding: 14px 0;
+  }
+  .citem .k { grid-column: 1 / -1; font-size: 10px; }
+  .citem .v { font-size: 14px; overflow-wrap: anywhere; }
+  .citem .action { font-size: 10px; }
+  footer { padding-block: 52px 28px; font-size: 10px; }
+}
+
+@media (max-width: 380px) {
+  .wrap { padding-left: 14px; padding-right: 14px; }
+  .pill a { padding: 8px 10px; font-size: 11px; }
+  .stage { height: 400px; }
+  .btns .btn { flex-basis: 100%; }
+  .stat b { font-size: 31px; }
+  .phones figure { flex-basis: 138px; }
+  .phones img { width: 138px; }
+}
+
 </style>
 
 </head>
