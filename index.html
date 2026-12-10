@@ -317,8 +317,24 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;padding
   .findme .eyebrow { font-size: 10px; }
 
   /* Kartu ID tetap bisa ditarik, area panggung lebih pendek */
-  .stage { height: 430px; margin: 0 0 10px; }
-  #rope { top: -25px; height: 650px; }
+  .stage {
+    height: 500px;
+    margin: 8px 0 28px;
+    width: 100%;
+    overflow: hidden;
+    display: block;
+  }
+  #rope {
+    left: -35%;
+    top: -5px;
+    width: 170%;
+    height: 500px;
+  }
+  .idcard {
+    width: 230px;
+    transform-origin: 115px 0;
+  }
+  .idcard .big { font-size: 40px; }
   .hint { display: none; }
 
   /* Bagian profil */
@@ -396,7 +412,9 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;padding
 @media (max-width: 380px) {
   .wrap { padding-left: 14px; padding-right: 14px; }
   .pill a { padding: 8px 10px; font-size: 11px; }
-  .stage { height: 400px; }
+  .stage { height: 470px; }
+  .idcard { width: 215px; transform-origin: 107.5px 0; }
+  .idcard .big { font-size: 37px; }
   .btns .btn { flex-basis: 100%; }
   .stat b { font-size: 31px; }
   .phones figure { flex-basis: 138px; }
@@ -747,13 +765,14 @@ const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 /* lanyard physics */
 (function(){
   const stage=document.getElementById('stage'),cv=document.getElementById('rope'),ctx=cv.getContext('2d'),card=document.getElementById('idcard');
-  const N=16,SEG=innerWidth<=900?10:17,G=.5,dpr=Math.min(devicePixelRatio||1,2);
+  const mobileLanyard = matchMedia('(max-width:600px)').matches;
+  const N=mobileLanyard?13:16,SEG=mobileLanyard?7:innerWidth<=900?10:17,G=.5,dpr=Math.min(devicePixelRatio||1,2);
   let ox,oy,ax,ay,P=[],ang=0,av=0,drag=null,t=0;
   function layout(){
     const r=stage.getBoundingClientRect(),cr=cv.getBoundingClientRect();
     cv.width=cr.width*dpr;cv.height=cr.height*dpr;
     ox=cr.left-r.left;oy=cr.top-r.top;           // canvas origin in stage coords
-    ax=r.width/2;ay=oy+10;                         // anchor in stage coords (top of canvas)
+    ax=r.width/2;ay=oy+(mobileLanyard?8:10);       // anchor in stage coords (top of canvas)
     if(!P.length){for(let i=0;i<N;i++){const y=ay+i*SEG;P.push({x:ax+i*4,y,px:ax+i*4-(i?6:0),py:y})}}
     else P[0].x=ax;
   }
@@ -782,7 +801,9 @@ const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
     ctx.fillStyle='rgba(233,238,251,.85)';ctx.font='700 9px "JetBrains Mono",monospace';ctx.textAlign='center';ctx.textBaseline='middle';
     for(let i=2;i<N-2;i+=4){const a=P[i],b=P[i+1];ctx.save();ctx.translate((a.x+b.x)/2,(a.y+b.y)/2);ctx.rotate(Math.atan2(b.y-a.y,b.x-a.x));ctx.fillText('RAFA.DEV',0,0);ctx.restore()}
     const L=P[N-1];ctx.beginPath();ctx.arc(L.x,L.y+2,7,0,7);ctx.strokeStyle='#aab4c8';ctx.lineWidth=3;ctx.stroke();
-    card.style.transform=`perspective(900px) translate(${L.x-125}px,${L.y}px) rotate(${ang}rad) rotateY(${Math.max(-25,Math.min(25,av*400))}deg)`;
+    const cardOffset = mobileLanyard ? (innerWidth<=380 ? 107.5 : 115) : 125;
+    const tilt = mobileLanyard ? Math.max(-8,Math.min(8,av*180)) : Math.max(-25,Math.min(25,av*400));
+    card.style.transform=`perspective(900px) translate(${L.x-cardOffset}px,${L.y}px) scale(${mobileLanyard ? (innerWidth<=380 ? .86 : .92) : 1}) rotate(${mobileLanyard ? Math.max(-.08,Math.min(.08,ang)) : ang}rad) rotateY(${tilt}deg)`;
   }
   function loop(){step();draw();requestAnimationFrame(loop)}loop();
   const pos=e=>{const r=stage.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top}};
