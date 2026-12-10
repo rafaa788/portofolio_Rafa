@@ -1,0 +1,730 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Muhamad Rafa Aditya</title>
+<meta name="claude:search" content="Personal portfolio website for an IT student working as fullstack developer, data scientist and AI engineer. Dark space-blue design with a draggable ID-card lanyard, floating zero-gravity skill chips, project showcases with UI previews, a mobile app screen gallery and certificates.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: deep-space single-dark page. Hero = copy left + physics lanyard right; identity band = giant word behind photo; zero-g skill field; project stack; certificates; contact. */
+:root{
+  --void:#04060d; --deep:#0a1024; --panel:#0e1530; --line:rgba(140,170,255,.14);
+  --text:#e9eefb; --muted:#8d98b8; --blue:#4f8cff; --ice:#8fd3ff; --glow:rgba(79,140,255,.35);
+  --display:"Anton",Impact,"Arial Narrow",sans-serif;
+  --head:"Sora","Segoe UI",system-ui,sans-serif;
+  --body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--void);color:var(--text);font-family:var(--body);font-size:16px;line-height:1.6;overflow-x:hidden}
+html,body{overflow-x:clip}
+.hero{overflow-x:clip;overflow-y:visible}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:var(--void)}
+#stars{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.wrap{position:relative;z-index:1;max-width:1180px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--ice);outline-offset:3px;border-radius:8px}
+h1,h2,h3{font-family:var(--head);text-wrap:balance;margin:0}
+.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--ice)}
+
+/* NAV */
+nav.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;display:flex;justify-content:center;padding-block:14px;pointer-events:none}
+.pill{pointer-events:auto;display:flex;gap:2px;padding:6px;border-radius:999px;background:rgba(10,16,36,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--line);box-shadow:0 10px 40px rgba(0,0,0,.4);max-width:100%;overflow-x:auto;scrollbar-width:none}
+.pill a{font-family:var(--head);font-weight:600;font-size:14px;text-decoration:none;padding:8px 16px;border-radius:999px;color:var(--muted);white-space:nowrap;transition:color .2s,background .2s}
+.pill a:hover{color:var(--text)}
+.pill a.on{background:rgba(79,140,255,.18);color:var(--text);box-shadow:inset 0 0 0 1px rgba(79,140,255,.35)}
+
+/* HERO */
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:24px;align-items:center;min-height:640px;padding-block:24px 40px}
+.hero>*{min-width:0}
+.hero h1{font-size:clamp(40px,6.2vw,78px);line-height:1.02;font-weight:800;letter-spacing:-.02em}
+.hero h1 .grad{background:linear-gradient(90deg,var(--blue),var(--ice));-webkit-background-clip:text;background-clip:text;color:transparent}
+.role{font-family:var(--mono);font-size:18px;color:var(--ice);margin:18px 0 0;min-height:1.6em}
+.role .caret{display:inline-block;width:9px;height:1.1em;background:var(--ice);vertical-align:-3px;margin-left:3px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.lead{color:var(--muted);max-width:56ch;margin:18px 0 28px}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;gap:10px;font-family:var(--head);font-weight:600;font-size:15px;padding:13px 22px;border-radius:12px;text-decoration:none;border:1px solid var(--line);background:rgba(255,255,255,.03);transition:transform .2s,box-shadow .2s,background .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn.primary{background:var(--blue);border-color:transparent;color:#fff;box-shadow:0 10px 30px var(--glow)}
+.btn.primary:hover{box-shadow:0 14px 40px rgba(79,140,255,.55)}
+.findme{display:flex;align-items:center;gap:12px;margin-top:34px}
+.findme .eyebrow{margin-right:6px}
+.ico{width:40px;height:40px;display:grid;place-items:center;border-radius:10px;border:1px solid var(--line);background:rgba(255,255,255,.03);transition:border-color .2s,transform .2s}
+.ico:hover{border-color:var(--blue);transform:translateY(-2px)}
+.ico svg{width:18px;height:18px;fill:none;stroke:var(--text);stroke-width:1.8}
+.ico.empty{opacity:.45}
+
+/* LANYARD */
+.stage{position:relative;height:560px;touch-action:none}
+#rope{position:absolute;left:-60%;top:-200px;width:220%;height:900px;pointer-events:none}
+.idcard{position:absolute;left:0;top:0;width:250px;transform-origin:125px 0;cursor:grab;user-select:none;-webkit-user-select:none;touch-action:none;will-change:transform}
+.idcard:active{cursor:grabbing}
+.idcard .face{position:relative;margin-top:14px;border-radius:16px;padding:12px;background:linear-gradient(160deg,#eef1f7,#cfd6e6);color:#0b1020;box-shadow:0 30px 60px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.4) inset}
+.idcard .hole{position:absolute;top:10px;left:50%;width:44px;height:9px;margin-left:-22px;border-radius:9px;background:var(--void);box-shadow:inset 0 1px 2px rgba(0,0,0,.6)}
+.idcard .clip{position:absolute;top:0;left:50%;width:26px;height:26px;margin-left:-13px;border-radius:7px;background:linear-gradient(#c9d1e2,#7d889f);box-shadow:0 2px 4px rgba(0,0,0,.4)}
+.idcard .bar{display:flex;justify-content:space-between;align-items:center;font-family:var(--mono);font-size:9px;letter-spacing:.12em;margin-top:14px;color:#3a4566}
+.idcard .big{font-family:var(--display);font-size:46px;line-height:.95;letter-spacing:.01em;color:#0b1020;margin:6px 0 8px}
+.idcard .ph{position:relative;aspect-ratio:4/5;border-radius:10px;overflow:hidden;background:#1b2a55}
+.idcard .ph img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
+.idcard .vert{position:absolute;right:8px;top:8px;bottom:8px;writing-mode:vertical-rl;font-family:var(--display);font-size:22px;color:#fff;letter-spacing:.04em;text-shadow:0 2px 8px rgba(0,0,0,.5)}
+.idcard .nm{font-family:var(--head);font-weight:800;font-size:15px;margin-top:10px;line-height:1.2}
+.idcard .meta{display:flex;justify-content:space-between;font-family:var(--mono);font-size:9.5px;color:#46506e;margin-top:6px}
+.idcard .barcode{height:22px;margin-top:8px;background:repeating-linear-gradient(90deg,#0b1020 0 2px,transparent 2px 4px,#0b1020 4px 5px,transparent 5px 8px);opacity:.75;border-radius:2px}
+.hint{position:absolute;bottom:-30px;left:0;right:0;text-align:center;font-family:var(--mono);font-size:11px;color:var(--muted);letter-spacing:.1em;pointer-events:none}
+
+/* IDENTITY BAND */
+.ident{position:relative;padding-block:60px 0;overflow:hidden}
+.ident .giant{position:absolute;left:50%;top:40px;transform:translateX(-50%);font-family:var(--display);font-size:clamp(110px,22vw,300px);line-height:.85;letter-spacing:.01em;white-space:nowrap;color:transparent;-webkit-text-stroke:2px rgba(79,140,255,.45);background:linear-gradient(180deg,rgba(79,140,255,.55),rgba(79,140,255,0) 85%);-webkit-background-clip:text;background-clip:text;pointer-events:none;user-select:none}
+.ident-grid{position:relative;display:grid;grid-template-columns:1fr minmax(260px,380px) 1fr;gap:24px;align-items:end}
+.ident-grid>*{min-width:0}
+.hello{padding-bottom:70px}
+.hello .script{font-family:var(--head);font-style:italic;font-weight:400;font-size:28px;color:var(--ice)}
+.hello .name{font-family:var(--display);font-size:clamp(54px,7vw,92px);line-height:.95;margin:6px 0 14px}
+.hello .name i{font-style:normal;color:var(--blue)}
+.hello p{color:var(--muted);max-width:34ch;margin:0}
+.portrait{position:relative;aspect-ratio:743/1100;border-radius:0;overflow:visible;cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32'%3E%3Cpath d='M20 4a12 12 0 1 0 8 20A10 10 0 0 1 20 4z' fill='%238fd3ff'/%3E%3C/svg%3E") 16 16,crosshair;background:radial-gradient(ellipse 60% 55% at 50% 60%,rgba(79,140,255,.35),transparent 70%)}
+.portrait img{-webkit-mask-image:linear-gradient(#000 78%,transparent 99%);mask-image:linear-gradient(#000 78%,transparent 99%)}
+.portrait img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:bottom;transition:opacity .5s,transform .7s cubic-bezier(.2,.8,.2,1),filter .5s}
+.portrait .main{filter:drop-shadow(0 0 30px rgba(79,140,255,.25))}
+.portrait .alt{clip-path:circle(0% at var(--mx,50%) var(--my,40%));transition:clip-path 1.1s cubic-bezier(.65,0,.25,1),transform 1.1s cubic-bezier(.65,0,.25,1);transform:scale(1.03);filter:drop-shadow(0 0 28px rgba(79,140,255,.35))}
+.portrait .alt.fallback{filter:grayscale(1) brightness(.55) contrast(1.45) sepia(1) hue-rotate(185deg) saturate(2.2) drop-shadow(0 0 2px #8fd3ff) drop-shadow(0 0 24px rgba(79,140,255,.8))}
+.portrait .main{transition:filter 1.1s,transform 1.1s cubic-bezier(.65,0,.25,1),opacity .8s .25s}
+.portrait .tag{z-index:3;position:absolute;left:50%;bottom:18px;transform:translate(-50%,10px);font-family:var(--mono);font-size:11px;letter-spacing:.16em;color:var(--ice);opacity:0;transition:.6s .3s;white-space:nowrap}
+.portrait:hover .alt,.portrait.flip .alt{clip-path:circle(150% at var(--mx,50%) var(--my,40%));transform:scale(1)}
+.portrait:hover .main,.portrait.flip .main{transform:scale(.985);filter:blur(3px) brightness(.5);opacity:0}
+.portrait:hover .tag,.portrait.flip .tag{opacity:1;transform:translate(-50%,0)}
+.stats{padding-bottom:70px;display:grid;gap:18px;justify-items:start}
+.stat{display:flex;align-items:baseline;gap:12px}
+.stat b{font-family:var(--display);font-size:54px;line-height:1;color:var(--blue);font-weight:400;font-variant-numeric:tabular-nums}
+.stat span{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);line-height:1.4}
+
+/* SECTIONS: editorial index style, hairlines instead of boxes */
+section.blk{padding-block:140px 0}
+.shead{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px 40px;padding-bottom:20px;border-bottom:1px solid var(--line);margin-bottom:44px}
+.shead h2{font-family:var(--display);font-weight:400;font-size:clamp(60px,11vw,150px);line-height:.84;text-transform:uppercase;letter-spacing:.005em}
+.shead h2 sup{font-family:var(--mono);font-size:14px;color:var(--blue);vertical-align:top;margin-left:10px;letter-spacing:0;position:relative;top:10px}
+.shead p{color:var(--muted);max-width:34ch;margin:0;font-size:15px}
+
+/* SKILLS */
+.statement{font-family:var(--head);font-weight:600;font-size:clamp(24px,3.3vw,40px);line-height:1.28;letter-spacing:-.01em;color:var(--muted);max-width:26em;margin:0 0 8px;text-wrap:pretty}
+.statement em{font-style:normal;color:var(--text);background:linear-gradient(transparent 64%,rgba(79,140,255,.5) 64% 88%,transparent 88%)}
+.zerog{position:relative;height:360px;overflow:hidden;border-bottom:1px solid var(--line);touch-action:pan-y}
+.zerog .lbl{position:absolute;right:0;bottom:12px;font-family:var(--head);font-style:italic;font-size:14px;color:var(--muted);pointer-events:none}
+.chip{position:absolute;left:0;top:0;display:inline-flex;align-items:center;gap:8px;padding:9px 16px;border-radius:999px;font-family:var(--head);font-weight:600;font-size:14px;white-space:nowrap;cursor:grab;user-select:none;-webkit-user-select:none;touch-action:none;background:var(--void);border:1px solid rgba(140,170,255,.28);will-change:transform}
+.chip:active{cursor:grabbing}
+.chip i{width:7px;height:7px;border-radius:50%;background:var(--c,var(--blue))}
+
+/* PROJECT INDEX */
+.plist{list-style:none;margin:0;padding:0}
+.prow{border-bottom:1px solid var(--line)}
+.prow>a{display:grid;grid-template-columns:1fr auto;gap:10px 32px;align-items:end;padding:34px 0 30px;text-decoration:none}
+.prow>a>*{min-width:0}
+.prow .ttl{font-family:var(--display);font-size:clamp(44px,7.4vw,104px);line-height:.88;text-transform:uppercase;transition:color .35s,transform .5s cubic-bezier(.2,.8,.2,1)}
+.prow .ttl small{font-family:var(--mono);font-size:13px;color:var(--muted);vertical-align:top;margin-left:10px;letter-spacing:0;position:relative;top:8px}
+.prow .desc{color:var(--muted);max-width:54ch;margin:14px 0 0;font-size:15.5px}
+.prow .side{text-align:right;font-family:var(--mono);font-size:12px;color:var(--muted);line-height:1.8;white-space:nowrap}
+.prow .side b{display:block;font-family:var(--head);font-weight:600;font-size:15px;color:var(--text);margin-bottom:4px}
+.prow .go{display:inline-block;margin-top:10px;color:var(--ice);transition:transform .35s}
+.prow:hover .ttl{color:var(--blue);transform:translateX(16px)}
+.prow:hover .go{transform:translate(4px,-4px)}
+.peek{position:fixed;left:0;top:0;width:min(400px,36vw);z-index:40;pointer-events:none;opacity:0;transition:opacity .3s}
+.peek.on{opacity:1}
+.peek .phone{width:190px;display:block;margin-left:auto;filter:drop-shadow(0 30px 40px rgba(0,0,0,.6))}
+.browser{border-radius:10px;overflow:hidden;border:1px solid var(--line);background:#0b0f1d;box-shadow:0 30px 60px rgba(0,0,0,.45);transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.browser .chrome{display:flex;align-items:center;gap:6px;padding:10px 12px;background:#121831;border-bottom:1px solid var(--line)}
+.browser .chrome i{width:10px;height:10px;border-radius:50%;background:#2c3760}
+.browser .chrome span{margin-left:10px;font-family:var(--mono);font-size:11px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.screen{aspect-ratio:16/10;position:relative;overflow:hidden;font-family:var(--body)}
+/* bank sampah mock */
+.s-bank{background:linear-gradient(140deg,#e9f7ef,#c9ecd8);display:grid;place-items:center;color:#123}
+.s-bank .card{width:62%;background:#fff;border-radius:12px;padding:14px;box-shadow:0 10px 24px rgba(16,80,48,.18)}
+.s-bank .logo{display:flex;align-items:center;gap:8px;font-weight:700;font-size:13px;color:#0f6b3d}
+.s-bank .logo b{width:22px;height:22px;border-radius:6px;background:#16a05a;display:grid;place-items:center;color:#fff;font-size:12px}
+.s-bank .roles{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin:10px 0}
+.s-bank .roles span{font-size:9.5px;text-align:center;padding:5px 0;border-radius:6px;background:#eef5f0;color:#2b5a40}
+.s-bank .roles span.on{background:#16a05a;color:#fff}
+.s-bank .inp{height:16px;border-radius:5px;background:#f0f3f1;margin-bottom:6px}
+.s-bank .go{height:20px;border-radius:6px;background:#16a05a;margin-top:8px}
+/* hydro mock */
+.s-hydro{background:#0c1a17;padding:12px;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:auto 1fr;gap:8px;color:#d9fff2}
+.s-hydro .t{background:#12271f;border:1px solid #1f3d31;border-radius:8px;padding:8px}
+.s-hydro .t small{display:block;font-size:9px;color:#7fb8a3;letter-spacing:.08em;font-family:var(--mono)}
+.s-hydro .t b{font-family:var(--head);font-size:18px}
+.s-hydro .chart{grid-column:1/-1;background:#12271f;border:1px solid #1f3d31;border-radius:8px;padding:8px;position:relative}
+.s-hydro svg{width:100%;height:100%}
+/* apd mock */
+.s-apd{background:linear-gradient(160deg,#2a2f3b,#14171f);display:grid;grid-template-columns:1.6fr 1fr;gap:10px;padding:12px}
+.s-apd .cam{position:relative;border-radius:8px;background:radial-gradient(circle at 50% 40%,#4a5262,#1b1f28);overflow:hidden}
+.s-apd .cam .body{position:absolute;left:50%;bottom:-10%;width:46%;height:70%;transform:translateX(-50%);border-radius:40% 40% 0 0;background:#e98b2b}
+.s-apd .cam .head{position:absolute;left:50%;top:18%;width:20%;aspect-ratio:1;transform:translateX(-50%);border-radius:50%;background:#c79c7a}
+.s-apd .cam .helm{position:absolute;left:50%;top:13%;width:24%;height:11%;transform:translateX(-50%);border-radius:50% 50% 10% 10%;background:#f5d020}
+.s-apd .box{position:absolute;border:2px solid #3ddc84;border-radius:3px}
+.s-apd .box em{position:absolute;top:-15px;left:-2px;font-style:normal;font-size:8px;font-family:var(--mono);background:#3ddc84;color:#062;padding:1px 4px;border-radius:2px;white-space:nowrap}
+.s-apd .box.bad{border-color:#ff5d5d}.s-apd .box.bad em{background:#ff5d5d;color:#fff}
+.s-apd .rec{position:absolute;top:6px;left:8px;font-size:8px;font-family:var(--mono);color:#ff7070}
+.s-apd .side{display:grid;gap:6px;align-content:start}
+.s-apd .row{display:flex;justify-content:space-between;font-size:9.5px;background:#1f2430;border-radius:6px;padding:6px 8px;color:#dfe5f2}
+.s-apd .ok{color:#3ddc84}.s-apd .no{color:#ff6b6b}
+.s-apd .st{font-size:10px;font-weight:700;text-align:center;padding:7px;border-radius:6px;background:rgba(255,93,93,.15);color:#ff8a8a;border:1px solid rgba(255,93,93,.35)}
+.note{font-size:12px;color:var(--muted);margin-top:10px;font-family:var(--mono)}
+/* foodora gallery */
+.fstrip{padding-top:70px}
+.fhead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px 40px;margin-bottom:26px}
+.fhead>div{min-width:0}
+.fhead h3{font-family:var(--display);font-weight:400;font-size:clamp(48px,7vw,88px);line-height:.88;color:#ff8a2a;text-transform:uppercase}
+.fhead p{color:var(--muted);max-width:52ch;margin:12px 0 0}
+.arrows{display:flex;gap:8px}
+.arrows button{width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--text);font-size:18px;cursor:pointer}
+.arrows button:hover{border-color:#ff7a1a}
+.phones{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px;scrollbar-width:thin;scrollbar-color:#ff7a1a transparent;min-width:0}
+.phones figure{flex:0 0 200px;margin:0;scroll-snap-align:start;text-align:center}
+.phones img{width:200px;height:auto;display:block;filter:drop-shadow(0 18px 30px rgba(0,0,0,.5));transition:transform .4s cubic-bezier(.2,.8,.2,1)}
+.phones figure:hover img{transform:translateY(-10px) rotate(-1.5deg)}
+.phones figcaption{font-family:var(--mono);font-size:11px;color:var(--muted);margin-top:10px;letter-spacing:.08em}
+
+/* CERTS: pinned prints */
+.certs{display:grid;grid-template-columns:1fr 1fr;gap:64px 56px;padding:10px 12px 30px}
+.cert{all:unset;box-sizing:border-box;display:block;cursor:zoom-in;position:relative;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.cert:nth-child(1){transform:rotate(-2.2deg)}
+.cert:nth-child(2){transform:rotate(1.6deg) translateY(36px)}
+.cert:hover{transform:rotate(0) scale(1.02)}
+.cert:focus-visible{outline:2px solid var(--ice);outline-offset:6px}
+.cert .print{position:relative;background:#f4f4f0;padding:10px;box-shadow:0 30px 50px rgba(0,0,0,.6)}
+.cert .print::before{content:"";position:absolute;top:-12px;left:50%;width:110px;height:26px;margin-left:-55px;background:rgba(220,228,255,.22);transform:rotate(-3deg);backdrop-filter:blur(2px)}
+.cert img{width:100%;aspect-ratio:1.48;object-fit:cover;display:block}
+.cert .cap{display:grid;grid-template-columns:1fr auto;gap:4px 16px;margin-top:20px}
+.cert h3{font-size:17px;line-height:1.35;font-weight:600}
+.cert .org{grid-column:1;color:var(--muted);font-size:14px}
+.cert .dt{grid-column:2;grid-row:1;font-family:var(--mono);font-size:12px;color:var(--ice);white-space:nowrap}
+dialog{border:0;padding:0;background:transparent;max-width:min(1000px,94vw)}
+dialog::backdrop{background:rgba(2,4,10,.85);backdrop-filter:blur(6px)}
+dialog img{width:100%;border-radius:12px;display:block}
+dialog button{position:absolute;top:10px;right:10px;width:40px;height:40px;border-radius:10px;border:0;background:rgba(4,6,13,.8);color:#fff;font-size:20px;cursor:pointer}
+
+/* CONTACT */
+.cta-big{font-family:var(--display);font-weight:400;font-size:clamp(66px,14vw,200px);line-height:.84;text-transform:uppercase;margin:0}
+.cta-big span{color:var(--blue)}
+.cta-sub{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px;margin:26px 0 50px}
+.cta-sub p{color:var(--muted);max-width:44ch;margin:0}
+.clist{border-top:1px solid var(--line);max-width:820px}
+.citem{display:grid;grid-template-columns:140px minmax(0,1fr) auto;gap:18px;align-items:center;padding:17px 0;border-bottom:1px solid var(--line);text-decoration:none;transition:padding .25s}
+.citem>*{min-width:0}
+a.citem:hover{padding-left:8px}
+.citem .k{font-family:var(--mono);font-size:11px;letter-spacing:.1em;color:var(--muted);text-transform:uppercase}
+.citem .v{font-family:var(--head);font-weight:600;font-size:clamp(15px,1.8vw,19px);overflow-wrap:anywhere}
+.citem .v.empty{color:var(--muted);font-weight:400;font-style:italic;font-size:15px}
+.citem .action{font-family:var(--mono);font-size:11px;color:var(--ice);white-space:nowrap}
+.citem:hover .action{color:var(--text)}
+@media(max-width:600px){.citem{grid-template-columns:1fr auto;gap:5px 12px;padding:15px 0}.citem .k{grid-column:1/-1}.citem .v{font-size:16px}}
+footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;padding-block:80px 40px;font-family:var(--mono);font-size:12px;color:var(--muted)}
+
+@media (max-width:900px){
+  .hero{grid-template-columns:1fr;min-height:0;padding-top:10px}
+  .stage{height:520px}
+  .ident-grid{grid-template-columns:1fr;justify-items:center;text-align:center}
+  .hello,.stats{padding-bottom:0}
+  .hello p{margin:0 auto}
+  .stats{grid-template-columns:repeat(3,auto);justify-content:center;gap:20px;order:3}
+  .stat{flex-direction:column;align-items:center;gap:4px;text-align:center}
+  .portrait{width:min(340px,100%);order:1}
+  .hello{order:2}
+  .ident .giant{top:24px}
+  .ident{padding-top:40px}
+  #rope{top:-30px;height:760px}
+  .stage{height:540px;margin-bottom:20px}
+  .hint{display:none}
+  .prow>a{grid-template-columns:1fr}
+  .prow .side{text-align:left;white-space:normal}
+  .certs{grid-template-columns:1fr;gap:48px}
+  .cert:nth-child(2){transform:rotate(1.4deg)}
+  .citem{grid-template-columns:1fr auto}
+  .citem .k{grid-column:1/-1}
+}
+@media (max-width:600px){
+  nav.top{padding-left:max(10px,env(safe-area-inset-left,0px));padding-right:max(10px,env(safe-area-inset-right,0px))}
+  .pill{width:100%;justify-content:space-between}
+  .pill a{padding:8px 9px;font-size:12.5px}
+  .pill a[href="#home"]{display:none}
+  .stat b{font-size:40px}
+  .ident{padding-top:120px}
+  .ident .giant{top:60px}
+  .zerog{height:500px}
+  .chip{font-size:12.5px;padding:7px 12px}
+  section.blk{padding-block:96px 0}
+  .shead{margin-bottom:30px}
+  .statement{font-size:22px}
+  .cert .cap{grid-template-columns:1fr}
+  .cert .dt{grid-column:1;grid-row:auto}
+  .certs{padding:10px 4px 20px}
+  .citem{padding:16px 0}
+  .cta-sub .btn{width:100%;justify-content:center}
+  .btns .btn{flex:1 1 auto;justify-content:center;white-space:nowrap;padding:13px 16px}
+  .phones figure{flex-basis:160px}.phones img{width:160px}
+  footer{flex-direction:column}
+}
+@media (hover:none),(max-width:900px){.peek{position:static;width:100%;opacity:1;transform:none!important;margin:0 0 30px;pointer-events:auto}.peek .phone{margin:0 auto}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
+</style>
+
+</head>
+<body>
+<canvas id="stars" aria-hidden="true"></canvas>
+
+<nav class="top" aria-label="Navigasi utama">
+  <div class="pill">
+    <a href="#home" class="on">Home</a>
+    <a href="#about">About</a>
+    <a href="#skills">Skills</a>
+    <a href="#projects">Projects</a>
+    <a href="#certificates">Sertifikat</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<main class="wrap">
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <div>
+      <div class="eyebrow">Mahasiswa IT · Indonesia</div>
+      <h1 style="margin-top:14px"><span class="grad">Welcome to</span><br>My Portfolio</h1>
+      <p class="role" aria-live="polite"><span id="typed">Fullstack Developer</span><span class="caret"></span></p>
+      <p class="lead">Halo, saya Rafa. Saya membangun aplikasi web dari database sampai antarmuka, mengolah data menjadi keputusan, dan melatih model AI yang benar-benar dipakai di lapangan, dari sistem bank sampah desa sampai kamera pemantau APD.</p>
+      <div class="btns">
+        <a class="btn primary" href="#projects">Lihat Projek <span aria-hidden="true">→</span></a>
+        <a class="btn" href="#contact">Hubungi Saya <span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="findme">
+        <span class="eyebrow">Find me</span>
+        <a class="ico" href="https://github.com/rafaa788" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 24 24"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg></a>
+        <a class="ico" data-link="linkedin" href="#contact" aria-label="LinkedIn"><svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6zM2 9h4v12H2zM4 2a2 2 0 1 1 0 4 2 2 0 0 1 0-4z"/></svg></a>
+        <a class="ico" data-link="instagram" href="#contact" aria-label="Instagram"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".5"/></svg></a>
+      </div>
+    </div>
+
+    <div class="stage" id="stage">
+      <canvas id="rope" aria-hidden="true"></canvas>
+      <div class="idcard" id="idcard" role="img" aria-label="Kartu ID Muhamad Rafa Aditya, bisa ditarik">
+        <div class="clip"></div>
+        <div class="face">
+          <div class="hole"></div>
+          <div class="bar"><span>ID · MUHAMAD RAFA ADITYA</span><span>2026</span></div>
+          <div class="big">DEVELOPER</div>
+          <div class="ph">
+            <img src="img/foto-id.jpg" alt="Foto Muhamad Rafa Aditya" draggable="false" style="object-position:50% 30%">
+            <div class="vert">FULLSTACK · DATA · AI</div>
+          </div>
+          <div class="nm">MUHAMAD RAFA ADITYA</div>
+          <div class="meta"><span>Fullstack · Data · AI</span><span>INDONESIA</span></div>
+          <div class="barcode"></div>
+        </div>
+      </div>
+      <div class="hint">↕ tarik kartunya</div>
+    </div>
+  </section>
+
+  <!-- IDENTITY -->
+  <section class="ident" id="about">
+    <div class="giant" aria-hidden="true">PORTFOLIO</div>
+    <div class="ident-grid">
+      <div class="hello">
+        <div class="script">Hello, I'm</div>
+        <div class="name">RAFA<i>.</i></div>
+        <p>Fullstack developer, data scientist dan AI engineer. Saya suka masalah nyata yang bisa diselesaikan dengan kode: sensor, kamera, data, dan orang yang memakainya.</p>
+      </div>
+      <div class="portrait" id="portrait" tabindex="0" aria-label="Foto profil. Arahkan kursor untuk melihat sisi lain.">
+        <img class="main" src="img/foto-cutout.webp" alt="Foto Muhamad Rafa Aditya">
+        <!-- Foto hover: img/betmen.png -->
+        <img class="alt" src="img/betmen.png" alt="" aria-hidden="true" onerror="this.onerror=null;this.classList.add('fallback');this.src='img/foto-cutout.webp'">
+      </div>
+      <div class="stats">
+        <div class="stat"><b>3</b><span>Web app<br>sudah live</span></div>
+        <div class="stat"><b>8</b><span>Layar UI<br>aplikasi mobile</span></div>
+        <div class="stat"><b>2</b><span>Sertifikat<br>kegiatan</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section class="blk" id="skills">
+    <div class="shead">
+      <h2>Keahlian<sup>(20)</sup></h2>
+      <p>Alat yang saya pakai sehari-hari. Silakan tarik dan lempar.</p>
+    </div>
+    <p class="statement">Saya membangun <em>web</em> dari database sampai tombol terakhir, membaca <em>data</em> sampai polanya kelihatan, dan melatih <em>AI</em> supaya kamera bisa ikut mengawasi.</p>
+    <div class="zerog" id="zerog">
+      <div class="lbl">tanpa gravitasi, coba lempar ↗</div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section class="blk" id="projects">
+    <div class="shead">
+      <h2>Projek<sup>(04)</sup></h2>
+      <p>Tiga aplikasi web yang bisa langsung dicoba, dan satu desain aplikasi mobile.</p>
+    </div>
+    <ul class="plist">
+      <li class="prow">
+        <a href="https://rafaa788.github.io/bank-sampah-digital" target="_blank" rel="noopener">
+          <div>
+            <div class="ttl">Bank Sampah Digital</div>
+            <p class="desc">Warga Desa Gunung Putri menabung sampah, pengelola mencatat setoran, admin memantau semuanya. Login berbasis peran untuk nasabah, pengelola, dan admin.</p>
+          </div>
+          <div class="side"><b>Fullstack Web</b>JavaScript · Role-based auth<br><span class="go">Kunjungi ↗</span></div>
+        </a>
+        <div class="peek" aria-hidden="true">
+          <div class="browser">
+            <div class="chrome"><i></i><i></i><i></i><span>bank-sampah-digital</span></div>
+            <div class="screen s-bank">
+              <div class="card">
+                <div class="logo"><b>♻</b>Bank Sampah Digital</div>
+                <div class="roles"><span class="on">Nasabah</span><span>Pengelola</span><span>Admin</span></div>
+                <div class="inp"></div><div class="inp"></div>
+                <div class="go"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </li>
+      <li class="prow">
+        <a href="https://rafaa788.github.io/IOT_Hydroponic" target="_blank" rel="noopener">
+          <div>
+            <div class="ttl">HidroMonitor</div>
+            <p class="desc">Sensor ESP32 mengirim pH, EC, dan suhu air ke Supabase. Dashboard menilai kesehatan tanaman berdasarkan rentang ideal tiap jenis tanaman, lengkap dengan tren pH.</p>
+          </div>
+          <div class="side"><b>IoT + Data</b>ESP32 · Supabase · PWA<br><span class="go">Kunjungi ↗</span></div>
+        </a>
+        <div class="peek" aria-hidden="true">
+          <div class="browser">
+            <div class="chrome"><i></i><i></i><i></i><span>IOT_Hydroponic</span></div>
+            <div class="screen s-hydro">
+              <div class="t"><small>pH AIR</small><b>6.1</b></div>
+              <div class="t"><small>EC · ppm</small><b>820</b></div>
+              <div class="t"><small>SUHU</small><b>24°C</b></div>
+              <div class="chart">
+                <svg viewBox="0 0 300 90" preserveAspectRatio="none">
+                  <defs><linearGradient id="hg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3ddc97" stop-opacity=".45"/><stop offset="1" stop-color="#3ddc97" stop-opacity="0"/></linearGradient></defs>
+                  <path d="M0 50 L25 46 L50 52 L75 44 L100 40 L125 47 L150 42 L175 36 L200 41 L225 45 L250 38 L275 42 L300 40 L300 90 L0 90Z" fill="url(#hg)"/>
+                  <path d="M0 50 L25 46 L50 52 L75 44 L100 40 L125 47 L150 42 L175 36 L200 41 L225 45 L250 38 L275 42 L300 40" fill="none" stroke="#3ddc97" stroke-width="2"/>
+                </svg>
+              </div>
+            </div>
+          </div>
+        </div>
+      </li>
+      <li class="prow">
+        <a href="https://rafaa788.github.io/AI-Pemantau-APD" target="_blank" rel="noopener">
+          <div>
+            <div class="ttl">AI Pemantau APD</div>
+            <p class="desc">Kamera memeriksa apakah pekerja memakai helm, rompi, dan sarung tangan. Model deteksinya berjalan langsung di browser, dengan kalibrasi dan riwayat inspeksi.</p>
+          </div>
+          <div class="side"><b>AI · Computer Vision</b>In-browser ML · Kamera<br><span class="go">Kunjungi ↗</span></div>
+        </a>
+        <div class="peek" aria-hidden="true">
+          <div class="browser">
+            <div class="chrome"><i></i><i></i><i></i><span>AI-Pemantau-APD</span></div>
+            <div class="screen s-apd">
+              <div class="cam">
+                <div class="rec">● LIVE</div>
+                <div class="body"></div><div class="head"></div><div class="helm"></div>
+                <div class="box" style="left:36%;top:10%;width:28%;height:17%"><em>HELM</em></div>
+                <div class="box" style="left:28%;top:44%;width:44%;height:50%"><em>ROMPI</em></div>
+                <div class="box bad" style="left:6%;top:62%;width:18%;height:20%"><em>TANPA SARUNG</em></div>
+              </div>
+              <div class="side">
+                <div class="row">Helm <span class="ok">✓</span></div>
+                <div class="row">Rompi <span class="ok">✓</span></div>
+                <div class="row">Sarung tangan <span class="no">✗</span></div>
+                <div class="st">BELUM LENGKAP</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </li>
+      <li class="prow">
+        <a href="#foodora">
+          <div>
+            <div class="ttl">Foodora <small>UI/UX</small></div>
+            <p class="desc">Desain aplikasi pesan makanan online, dari splash screen sampai pelacakan driver. Delapan layar dalam satu alur.</p>
+          </div>
+          <div class="side"><b>Mobile App Design</b>Figma · User flow<br><span class="go">Lihat layar ↓</span></div>
+        </a>
+        <div class="peek" aria-hidden="true"><img class="phone" src="img/foodora-6.webp" alt=""></div>
+      </li>
+    </ul>
+
+    <div class="fstrip" id="foodora">
+      <div class="fhead">
+        <div>
+          <h3>8 layar, 1 alur</h3>
+          <p>Daftar, login, verifikasi OTP, izin lokasi, beranda, checkout, lalu lacak pesanan sampai di depan pintu.</p>
+        </div>
+        <div class="arrows"><button type="button" id="fPrev" aria-label="Layar sebelumnya">←</button><button type="button" id="fNext" aria-label="Layar berikutnya">→</button></div>
+      </div>
+      <div class="phones" id="phones" tabindex="0" aria-label="Galeri layar Foodora">
+        <figure><img src="img/foodora-1.webp" alt="Splash screen Foodora" loading="lazy"><figcaption>Splash</figcaption></figure>
+        <figure><img src="img/foodora-2.webp" alt="Halaman buat akun" loading="lazy"><figcaption>Daftar</figcaption></figure>
+        <figure><img src="img/foodora-3.webp" alt="Halaman login" loading="lazy"><figcaption>Login</figcaption></figure>
+        <figure><img src="img/foodora-4.webp" alt="Verifikasi kode OTP" loading="lazy"><figcaption>Verifikasi</figcaption></figure>
+        <figure><img src="img/foodora-5.webp" alt="Izin lokasi" loading="lazy"><figcaption>Lokasi</figcaption></figure>
+        <figure><img src="img/foodora-6.webp" alt="Beranda dengan restoran populer" loading="lazy"><figcaption>Beranda</figcaption></figure>
+        <figure><img src="img/foodora-7.webp" alt="Halaman checkout" loading="lazy"><figcaption>Checkout</figcaption></figure>
+        <figure><img src="img/foodora-8.webp" alt="Pelacakan pesanan" loading="lazy"><figcaption>Tracking</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- CERTIFICATES -->
+  <section class="blk" id="certificates">
+    <div class="shead">
+      <h2>Sertifikat<sup>(02)</sup></h2>
+      <p>Klik untuk melihat ukuran penuh.</p>
+    </div>
+    <div class="certs">
+      <button class="cert" type="button" data-full="img/cert-fikti.webp">
+        <div class="print"><img src="img/cert-fikti.webp" alt="Sertifikat FIKTI Learning 2025 Bootcamp" loading="lazy"></div>
+        <div class="cap">
+          <h3>FIKTI Learning 2025 Bootcamp: Exploring the Data Universe</h3>
+          <div class="org">BEM FIKTI, Universitas Gunadarma</div>
+          <div class="dt">Apr–Mei 2025</div>
+        </div>
+      </button>
+      <button class="cert" type="button" data-full="img/cert-ietd.webp">
+        <div class="print"><img src="img/cert-ietd.webp" alt="Sertifikat Indonesia Energy Transition Dialogue 2024" loading="lazy"></div>
+        <div class="cap">
+          <h3>7th Indonesia Energy Transition Dialogue 2024</h3>
+          <div class="org">ICEF &amp; IESR, bersama Kementerian ESDM</div>
+          <div class="dt">Nov 2024</div>
+        </div>
+      </button>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="blk" id="contact">
+    <h2 class="cta-big">Ayo<br>ngobrol<span>.</span></h2>
+    <div class="cta-sub">
+      <p>Terbuka untuk part time, magang, freelance, dan kolaborasi di bidang web, data, dan AI.</p>
+      <a class="btn primary" href="https://github.com/rafaa788" target="_blank" rel="noopener">Lihat GitHub ↗</a>
+    </div>
+    <div class="clist" id="clist"></div>
+  </section>
+</main>
+<footer class="wrap"><span>© 2026 Muhamad Rafa Aditya</span><span></span></footer>
+
+
+<dialog id="lb"><img id="lbImg" alt=""><button type="button" id="lbX" aria-label="Tutup">×</button></dialog>
+
+<script>
+/* ====== DATA KONTAK ====== */
+const KONTAK = {
+  telepon: {
+    label: "WhatsApp",
+    value: "+62 896-5307-2180",
+    href: "https://wa.me/6289653072180?text=Halo%20Rafa,%20saya%20tertarik%20untuk%20berdiskusi"
+  },
+  email: {
+    label: "Email",
+    value: "rafadityarpl@gmail.com",
+    href: "mailto:rafadityarpl@gmail.com"
+  },
+  linkedin: {
+    label: "LinkedIn",
+    value: "Muhamad Rafa Aditya",
+    href: "https://www.linkedin.com/in/muhamad-rafa-aditya-90a0a4310"
+  },
+  instagram: {
+    label: "Instagram",
+    value: "@rafa53786",
+    href: "https://instagram.com/rafa53786"
+  },
+  github: {
+    label: "GitHub",
+    value: "rafaa788",
+    href: "https://github.com/rafaa788"
+  }
+};
+/* ============================== */
+
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* contact list: tampilkan nama/akun, bukan URL panjang */
+(function(){
+  const keys = ["telepon", "email", "linkedin", "instagram", "github"];
+  const box = document.getElementById("clist");
+
+  keys.forEach(key => {
+    const item = KONTAK[key];
+    const el = document.createElement("a");
+    el.className = "citem";
+    el.href = item.href;
+    el.target = item.href.startsWith("mailto:") ? "_self" : "_blank";
+    el.rel = "noopener";
+    el.innerHTML = `
+      <span class="k">${item.label}</span>
+      <span class="v">${item.value}</span>
+      <span class="action">${key === "telepon" ? "Chat" : key === "email" ? "Kirim email" : "Kunjungi"} ↗</span>
+    `;
+    box.append(el);
+  });
+
+  document.querySelectorAll("[data-link]").forEach(a => {
+    const item = KONTAK[a.dataset.link];
+    if (item) {
+      a.href = item.href;
+      a.target = "_blank";
+      a.rel = "noopener";
+    } else {
+      a.classList.add("empty");
+    }
+  });
+})();
+
+/* typing roles */
+(function(){
+  const roles=["Fullstack Developer","Data Scientist","AI Engineer"],el=document.getElementById('typed');
+  if(reduce) return; let r=0,i=roles[0].length,del=true;
+  setTimeout(function tick(){
+    const w=roles[r];
+    if(del){i--; if(i<=0){del=false;r=(r+1)%roles.length}}
+    else{i++; if(i>=roles[r].length){del=true;el.textContent=roles[r];return setTimeout(tick,1800)}}
+    el.textContent=roles[r].slice(0,Math.max(i,0)); setTimeout(tick,del?40:80);
+  },1800);
+})();
+
+/* starfield */
+(function(){
+  const c=document.getElementById('stars'),x=c.getContext('2d');let W,H,s=[],mx=0,my=0,dpr=Math.min(devicePixelRatio||1,2);
+  function size(){W=c.width=innerWidth*dpr;H=c.height=innerHeight*dpr;s=Array.from({length:Math.round(innerWidth*innerHeight/7000)},()=>({x:Math.random()*W,y:Math.random()*H,z:Math.random()*.9+.1,t:Math.random()*6}))}
+  size();addEventListener('resize',size);addEventListener('pointermove',e=>{mx=(e.clientX/innerWidth-.5);my=(e.clientY/innerHeight-.5)});
+  function f(){x.clearRect(0,0,W,H);
+    const g=x.createRadialGradient(W*.15,H*.1,0,W*.15,H*.1,W*.6);g.addColorStop(0,'rgba(40,70,160,.22)');g.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g;x.fillRect(0,0,W,H);
+    for(const p of s){ if(!reduce){p.y-=p.z*.25*dpr;p.t+=.02;if(p.y<0){p.y=H;p.x=Math.random()*W}}
+      const a=.35+.45*Math.sin(p.t)*p.z; x.fillStyle=`rgba(200,220,255,${a})`;
+      x.beginPath();x.arc(p.x-mx*30*p.z*dpr,p.y-my*30*p.z*dpr,p.z*1.4*dpr,0,7);x.fill()}
+    requestAnimationFrame(f)}
+  f();
+})();
+
+/* lanyard physics */
+(function(){
+  const stage=document.getElementById('stage'),cv=document.getElementById('rope'),ctx=cv.getContext('2d'),card=document.getElementById('idcard');
+  const N=16,SEG=innerWidth<=900?10:17,G=.5,dpr=Math.min(devicePixelRatio||1,2);
+  let ox,oy,ax,ay,P=[],ang=0,av=0,drag=null,t=0;
+  function layout(){
+    const r=stage.getBoundingClientRect(),cr=cv.getBoundingClientRect();
+    cv.width=cr.width*dpr;cv.height=cr.height*dpr;
+    ox=cr.left-r.left;oy=cr.top-r.top;           // canvas origin in stage coords
+    ax=r.width/2;ay=oy+10;                         // anchor in stage coords (top of canvas)
+    if(!P.length){for(let i=0;i<N;i++){const y=ay+i*SEG;P.push({x:ax+i*4,y,px:ax+i*4-(i?6:0),py:y})}}
+    else P[0].x=ax;
+  }
+  layout();addEventListener('resize',layout);
+  function step(){
+    t+=.016;
+    for(let i=1;i<N;i++){const p=P[i];if(drag&&i===N-1)continue;
+      const vx=(p.x-p.px)*.982,vy=(p.y-p.py)*.982;p.px=p.x;p.py=p.y;
+      p.x+=vx+(reduce?0:Math.sin(t*1.3+i*.3)*.035);p.y+=vy+G}
+    P[0].x=ax;P[0].y=ay;
+    if(drag){const L=P[N-1];L.x=drag.x;L.y=drag.y}
+    for(let k=0;k<22;k++){for(let i=0;i<N-1;i++){const a=P[i],b=P[i+1];let dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy)||1,diff=(d-SEG)/d;
+      const wa=i===0?0:(drag&&i+1===N-1?1:.5),wb=(drag&&i+1===N-1)?0:(i===0?1:.5);
+      a.x+=dx*diff*wa;a.y+=dy*diff*wa;b.x-=dx*diff*wb;b.y-=dy*diff*wb}}
+    const a=P[N-2],b=P[N-1];const target=-Math.atan2(b.x-a.x,b.y-a.y);
+    av=av*.86+(target-ang)*.12;ang+=av;
+  }
+  function draw(){
+    ctx.setTransform(dpr,0,0,dpr,-ox*dpr,-oy*dpr);ctx.clearRect(ox,oy,cv.width,cv.height);
+    ctx.lineCap='round';ctx.lineJoin='round';
+    const path=()=>{ctx.beginPath();ctx.moveTo(P[0].x,P[0].y-400);ctx.lineTo(P[0].x,P[0].y);
+      for(let i=1;i<N-1;i++){const mx=(P[i].x+P[i+1].x)/2,my=(P[i].y+P[i+1].y)/2;ctx.quadraticCurveTo(P[i].x,P[i].y,mx,my)}ctx.lineTo(P[N-1].x,P[N-1].y)};
+    path();ctx.strokeStyle='#0a0f22';ctx.lineWidth=26;ctx.stroke();
+    path();ctx.strokeStyle='#1a2552';ctx.lineWidth=22;ctx.stroke();
+    path();ctx.setLineDash([5,6]);ctx.strokeStyle='rgba(143,211,255,.45)';ctx.lineWidth=1.2;ctx.stroke();ctx.setLineDash([]);
+    ctx.fillStyle='rgba(233,238,251,.85)';ctx.font='700 9px "JetBrains Mono",monospace';ctx.textAlign='center';ctx.textBaseline='middle';
+    for(let i=2;i<N-2;i+=4){const a=P[i],b=P[i+1];ctx.save();ctx.translate((a.x+b.x)/2,(a.y+b.y)/2);ctx.rotate(Math.atan2(b.y-a.y,b.x-a.x));ctx.fillText('RAFA.DEV',0,0);ctx.restore()}
+    const L=P[N-1];ctx.beginPath();ctx.arc(L.x,L.y+2,7,0,7);ctx.strokeStyle='#aab4c8';ctx.lineWidth=3;ctx.stroke();
+    card.style.transform=`perspective(900px) translate(${L.x-125}px,${L.y}px) rotate(${ang}rad) rotateY(${Math.max(-25,Math.min(25,av*400))}deg)`;
+  }
+  function loop(){step();draw();requestAnimationFrame(loop)}loop();
+  const pos=e=>{const r=stage.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top}};
+  card.addEventListener('pointerdown',e=>{card.setPointerCapture(e.pointerId);const p=pos(e),L=P[N-1];drag={ox:p.x-L.x,oy:p.y-L.y,x:L.x,y:L.y}});
+  card.addEventListener('pointermove',e=>{if(!drag)return;const p=pos(e);let x=p.x-drag.ox,y=p.y-drag.oy;
+    const dx=x-ax,dy=y-ay,d=Math.hypot(dx,dy),max=(N-1)*SEG*1.15;if(d>max){x=ax+dx/d*max;y=ay+dy/d*max}drag.x=x;drag.y=y});
+  const up=()=>{drag=null};card.addEventListener('pointerup',up);card.addEventListener('pointercancel',up);
+})();
+
+/* zero gravity chips */
+(function(){
+  const box=document.getElementById('zerog');
+  const items=[["React","#61dafb"],["Node.js","#7ccf5b"],["JavaScript","#f7df1e"],["TypeScript","#4f8cff"],["Python","#ffd343"],["Laravel","#ff5a4e"],["PHP","#8892bf"],["MySQL","#4f9dcc"],["Supabase","#3ecf8e"],["Pandas","#a78bfa"],["NumPy","#4dabcf"],["Scikit-learn","#f89939"],["TensorFlow","#ff8f00"],["Computer Vision","#8fd3ff"],["Machine Learning","#ff7ab6"],["Tailwind CSS","#38bdf8"],["Git & GitHub","#f05032"],["ESP32 / IoT","#3ddc97"],["Figma","#a259ff"],["REST API","#e9eefb"]];
+  const C=[];items.forEach(([n,c])=>{const el=document.createElement('div');el.className='chip';el.style.setProperty('--c',c);el.innerHTML=`<i></i>${n}`;box.append(el);C.push({el,n})});
+  let W,H,mouse={x:-999,y:-999};
+  function init(){W=box.clientWidth;H=box.clientHeight;let x=W<600?8:18,y=W<600?16:44;
+    C.forEach(c=>{c.w=c.el.offsetWidth;c.h=c.el.offsetHeight;if(c.x===undefined){if(x+c.w>W-18){x=18;y+=c.h+(W<600?16:44)}
+      c.x=x+Math.random()*10;c.y=Math.min(y,H-c.h-10);x+=c.w+30;c.vx=(Math.random()-.5)*.6;c.vy=(Math.random()-.5)*.6}
+      c.x=Math.min(c.x,W-c.w);c.y=Math.min(c.y,H-c.h)})}
+  init();addEventListener('resize',init);
+  box.addEventListener('pointermove',e=>{const r=box.getBoundingClientRect();mouse.x=e.clientX-r.left;mouse.y=e.clientY-r.top});
+  box.addEventListener('pointerleave',()=>{mouse.x=mouse.y=-999});
+  let drag=null;
+  C.forEach(c=>{c.el.addEventListener('pointerdown',e=>{c.el.setPointerCapture(e.pointerId);const r=box.getBoundingClientRect();drag={c,ox:e.clientX-r.left-c.x,oy:e.clientY-r.top-c.y,lx:e.clientX,ly:e.clientY};c.el.style.zIndex=5});
+    c.el.addEventListener('pointermove',e=>{if(!drag||drag.c!==c)return;const r=box.getBoundingClientRect();c.vx=(e.clientX-drag.lx);c.vy=(e.clientY-drag.ly);drag.lx=e.clientX;drag.ly=e.clientY;c.x=e.clientX-r.left-drag.ox;c.y=e.clientY-r.top-drag.oy});
+    const up=()=>{if(drag&&drag.c===c){c.el.style.zIndex='';drag=null}};c.el.addEventListener('pointerup',up);c.el.addEventListener('pointercancel',up)});
+  let vis=true;new IntersectionObserver(es=>{vis=es[0].isIntersecting}).observe(box);
+  function loop(){ if(vis){
+    for(const c of C){ if(drag&&drag.c===c)continue;
+      if(!reduce){c.vx+=(Math.random()-.5)*.04;c.vy+=(Math.random()-.5)*.04-0.004}
+      const cx=c.x+c.w/2,cy=c.y+c.h/2,dx=cx-mouse.x,dy=cy-mouse.y,d=Math.hypot(dx,dy);
+      if(d<130&&d>0){const f=(130-d)/130*.9;c.vx+=dx/d*f;c.vy+=dy/d*f}
+      c.vx*=.985;c.vy*=.985;const sp=Math.hypot(c.vx,c.vy);if(sp>14){c.vx*=14/sp;c.vy*=14/sp}
+      c.x+=c.vx;c.y+=c.vy;
+      if(c.x<0){c.x=0;c.vx=Math.abs(c.vx)*.8} if(c.x+c.w>W){c.x=W-c.w;c.vx=-Math.abs(c.vx)*.8}
+      if(c.y<0){c.y=0;c.vy=Math.abs(c.vy)*.8} if(c.y+c.h>H){c.y=H-c.h;c.vy=-Math.abs(c.vy)*.8}}
+    for(let i=0;i<C.length;i++)for(let j=i+1;j<C.length;j++){const a=C[i],b=C[j];
+      const ox=Math.min(a.x+a.w,b.x+b.w)-Math.max(a.x,b.x),oy=Math.min(a.y+a.h,b.y+b.h)-Math.max(a.y,b.y);
+      if(ox>0&&oy>0){const s=(a.x+a.w/2<b.x+b.w/2)?-1:1,t=(a.y+a.h/2<b.y+b.h/2)?-1:1;
+        if(ox<oy){a.vx+=s*ox*.05;b.vx-=s*ox*.05;a.x+=s*ox/2;b.x-=s*ox/2}else{a.vy+=t*oy*.05;b.vy-=t*oy*.05;a.y+=t*oy/2;b.y-=t*oy/2}}}
+    for(const c of C)c.el.style.transform=`translate(${c.x}px,${c.y}px) rotate(${c.vx*1.5}deg)`;
+  } requestAnimationFrame(loop)}
+  loop();
+})();
+
+/* portrait tap toggle (mobile) */
+const pt=document.getElementById('portrait');
+pt.addEventListener('pointerenter',e=>{const r=pt.getBoundingClientRect();pt.style.setProperty('--mx',((e.clientX-r.left)/r.width*100)+'%');pt.style.setProperty('--my',((e.clientY-r.top)/r.height*100)+'%')});
+/* project hover preview follows cursor */
+(function(){if(matchMedia('(hover:none)').matches)return;let cur=null,x=0,y=0,tx=0,ty=0;
+  document.querySelectorAll('.prow').forEach(row=>{const pk=row.querySelector('.peek');
+    row.addEventListener('pointerenter',e=>{if(innerWidth<=900)return;cur=pk;tx=x=e.clientX;ty=y=e.clientY;pk.classList.add('on')});
+    row.addEventListener('pointerleave',()=>{pk.classList.remove('on');cur=null});
+    row.addEventListener('pointermove',e=>{tx=e.clientX;ty=e.clientY})});
+  (function f(){if(cur){x+=(tx-x)*.14;y+=(ty-y)*.14;const w=cur.offsetWidth,h=cur.offsetHeight;
+    const px=Math.min(x+28,innerWidth-w-16),py=Math.max(16,Math.min(y-h/2,innerHeight-h-16));
+    cur.style.transform=`translate(${px}px,${py}px) rotate(${(tx-x)*.03}deg)`}requestAnimationFrame(f)})();})();
+pt.addEventListener('click',()=>{if(matchMedia('(hover:none)').matches)pt.classList.toggle('flip')});
+pt.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pt.classList.toggle('flip')}});
+
+/* foodora gallery */
+(function(){const s=document.getElementById('phones'),by=d=>{const f=s.querySelector('figure');s.scrollBy({left:d*(f.offsetWidth+18)*2,behavior:'smooth'})};
+  document.getElementById('fPrev').onclick=()=>by(-1);document.getElementById('fNext').onclick=()=>by(1);
+  s.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();by(1)}if(e.key==='ArrowLeft'){e.preventDefault();by(-1)}})})();
+
+/* certificate lightbox */
+(function(){const d=document.getElementById('lb'),im=document.getElementById('lbImg');
+  document.querySelectorAll('.cert').forEach(b=>b.addEventListener('click',()=>{im.src=b.dataset.full;im.alt=b.querySelector('img').alt;d.showModal()}));
+  document.getElementById('lbX').onclick=()=>d.close();d.addEventListener('click',e=>{if(e.target===d)d.close()})})();
+
+/* active nav */
+(function(){const links=[...document.querySelectorAll('.pill a')];
+  const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){links.forEach(l=>l.classList.toggle('on',l.getAttribute('href')==='#'+e.target.id))}})},{rootMargin:'-45% 0px -50% 0px'});
+  ['home','about','skills','projects','certificates','contact'].forEach(id=>io.observe(document.getElementById(id)))})();
+</script>
+</body>
+</html>
